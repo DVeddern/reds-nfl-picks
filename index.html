@@ -3,10 +3,11 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Season 2026 record 23–13–0 (63.9%). Week 13 card with spreads, totals, moneylines, and best bets.">
+  <meta name="description" content="Season 2026 records, kept separate: NFL 23–13–0 (63.9%). College football 0–0–0, all pending. Spreads, totals, moneylines, and best bets for each league.">
   <meta name="robots" content="noindex, nofollow">
   <title>Red's NFL Picks</title>
   <style>
+
     :root {
       --paper: #f3efe6;
       --ink: #1c1712;
@@ -40,7 +41,7 @@
     header.hero {
       border-bottom: 3px solid var(--ink);
       padding-bottom: 20px;
-      margin-bottom: 28px;
+      margin-bottom: 20px;
     }
     .kicker {
       font-size: 11px;
@@ -63,19 +64,61 @@
       color: var(--muted);
       max-width: 40rem;
     }
+    nav.jump {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px 16px;
+      margin: 0 0 28px;
+      padding-bottom: 16px;
+      border-bottom: 1px solid var(--rule);
+    }
+    nav.jump a {
+      color: var(--crimson);
+      font-weight: 650;
+      font-size: 0.95rem;
+      text-decoration: none;
+      border-bottom: 1px solid transparent;
+    }
+    nav.jump a:hover, nav.jump a:focus {
+      border-bottom-color: var(--crimson);
+    }
     h2 {
+      font-family: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
+      font-size: 2rem;
+      margin: 0;
+      letter-spacing: -0.02em;
+    }
+    h3.section-title {
       font-family: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
       font-size: 1.45rem;
       margin: 0 0 14px;
       padding-bottom: 8px;
       border-bottom: 1px solid var(--rule);
+      font-weight: 700;
     }
     h3 {
       font-family: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
       font-size: 1.2rem;
       margin: 0;
     }
+    h4.past-week {
+      font-family: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
+      font-size: 1.15rem;
+      margin: 18px 0 10px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px 12px;
+      align-items: baseline;
+    }
     section { margin: 36px 0; }
+    .league {
+      margin: 8px 0 48px;
+      padding-top: 8px;
+    }
+    .league-head {
+      margin: 0 0 8px;
+    }
+    .league-head .kicker { margin-bottom: 4px; }
     .record-lockup {
       display: flex;
       flex-wrap: wrap;
@@ -143,23 +186,19 @@
     }
     .best-pick {
       font-family: "Iowan Old Style", Palatino, Georgia, serif;
-      font-size: 1.55rem;
+      font-size: 1.45rem;
       font-weight: 700;
-      margin: 6px 0 2px;
-      line-height: 1.15;
+      margin: 4px 0 2px;
     }
-    .line-note { margin: 0 0 8px; color: var(--muted); font-size: 0.92rem; }
-    .reason { margin: 10px 0 0; color: #3f3a34; font-size: 0.95rem; }
-    .score { margin: 6px 0 0; font-weight: 650; }
-    .game { margin: 0 0 14px; }
+    .line-note, .meta, .score { margin: 0; color: var(--muted); font-size: 0.92rem; }
+    .score { margin-top: 4px; }
+    .game { margin: 0 0 12px; }
     .game-head { margin-bottom: 10px; }
-    .at { color: var(--muted); font-style: italic; font-weight: 400; }
-    .meta { margin: 4px 0 0; color: var(--muted); font-size: 0.9rem; }
-    .conf {
-      letter-spacing: 0.08em;
-      font-size: 0.7rem;
-      color: var(--crimson);
-      padding-left: 8px;
+    .at { color: var(--muted); font-weight: 400; font-style: italic; }
+    .reason {
+      margin: 10px 0 0;
+      color: var(--muted);
+      font-size: 0.92rem;
     }
     table {
       width: 100%;
@@ -168,7 +207,7 @@
     }
     th, td {
       text-align: left;
-      padding: 7px 8px 7px 0;
+      padding: 6px 8px 6px 0;
       border-bottom: 1px solid var(--rule);
       vertical-align: top;
     }
@@ -202,13 +241,6 @@
     .status.win { background: var(--win-bg); }
     .status.loss { background: var(--loss-bg); }
     .status.push, .status.pending { background: var(--push-bg); }
-    .past-week {
-      margin: 18px 0 10px;
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px 12px;
-      align-items: baseline;
-    }
     .week-rec { color: var(--muted); font-size: 1rem; font-weight: 400; }
     footer.note {
       margin-top: 48px;
@@ -223,24 +255,36 @@
       td.line { white-space: normal; }
       table { font-size: 0.9rem; }
     }
+
   </style>
 </head>
 <body>
   <div class="wrap">
     <header class="hero">
-      <p class="kicker">Season 2026 · Week 13</p>
+      <p class="kicker">Season 2026</p>
       <h1>Red's NFL Picks</h1>
-      <p class="deck">Spreads, totals, and moneylines for the current slate, plus a running win–loss–push record. Updated Fri, Dec 4, 2026, 12:35 AM ET.</p>
+      <p class="deck">Spreads, totals, and moneylines, plus a running win–loss–push record for each league. The NFL and college football records are kept completely separate. Updated Sat, Dec 5, 2026, 3:27 PM ET.</p>
     </header>
+    
+    <nav class="jump" aria-label="Leagues">
+      <a href="#nfl">NFL</a>
+      <a href="#college">College Football</a>
+    </nav>
 
-    <section>
-      <h2>Record</h2>
-      <div class="record-lockup">
-        <p class="record-big">23–13–0</p>
-        <p class="record-sub">Win percentage 63.9% · ties excluded from the percentage</p>
-      </div>
-      <div class="splits">
-        <div class="split">
+    
+<section class="league" id="nfl">
+  <header class="league-head">
+    <p class="kicker">National Football League</p>
+    <h2>NFL</h2>
+  </header>
+  <section>
+    <h3 class="section-title">Record</h3>
+    <div class="record-lockup">
+      <p class="record-big">23–13–0</p>
+      <p class="record-sub">Win percentage 63.9% · ties excluded from the percentage</p>
+    </div>
+    <div class="splits">
+      <div class="split">
   <p class="split-label">Overall</p>
   <p class="split-record">23–13–0</p>
   <p class="split-pct">63.9%</p>
@@ -265,16 +309,14 @@
   <p class="split-record">2–1–0</p>
   <p class="split-pct">66.7%</p>
 </div>
-      </div>
-      
-    </section>
-
+    </div>
     
-
-    <section>
-      <h2>Week 13 slate</h2>
-      <p class="deck" style="margin-bottom:16px">Lines from DraftKings via ESPN NFL odds (ESPN scoreboard/pickcenter feed), taken Thu, Dec 3, 2026, 12:20 PM ET.</p>
-      
+  </section>
+  
+  <section>
+    <h3 class="section-title">Week 13 slate</h3>
+    <p class="deck" style="margin-bottom:16px">Lines from DraftKings via ESPN NFL odds (ESPN scoreboard/pickcenter feed), taken Thu, Dec 3, 2026, 12:20 PM ET.</p>
+    
 <article class="game">
   <header class="game-head">
     <h3>Chiefs <span class="at">at</span> Rams</h3>
@@ -294,12 +336,11 @@
   <p class="reason">The Rams have won five straight while allowing 12.4 points a game, and the Chiefs are without starting right guard Trey Smith and right tackle Jaylon Moore against Myles Garrett and the Rams' front.</p>
 </article>
 
-    </section>
-
-    
+  </section>
+  
 <section>
-  <h2>Past results</h2>
-  <h3 class='past-week'>Week 12 <span class='week-rec'>22–11–0</span></h3>
+  <h3 class="section-title">Past results</h3>
+  <h4 class='past-week'>Week 12 <span class='week-rec'>22–11–0</span></h4>
 
 <article class="game">
   <header class="game-head">
@@ -522,10 +563,153 @@
 
 </section>
 
+</section>
+
+    
+<section class="league" id="college">
+  <header class="league-head">
+    <p class="kicker">College football</p>
+    <h2>College Football</h2>
+  </header>
+  <section>
+    <h3 class="section-title">Record</h3>
+    <div class="record-lockup">
+      <p class="record-big">0–0–0</p>
+      <p class="record-sub">Win percentage — · ties excluded from the percentage</p>
+    </div>
+    <div class="splits">
+      <div class="split">
+  <p class="split-label">Overall</p>
+  <p class="split-record">0–0–0</p>
+  <p class="split-pct">—</p>
+</div>
+<div class="split">
+  <p class="split-label">Spreads</p>
+  <p class="split-record">0–0–0</p>
+  <p class="split-pct">—</p>
+</div>
+<div class="split">
+  <p class="split-label">Totals</p>
+  <p class="split-record">0–0–0</p>
+  <p class="split-pct">—</p>
+</div>
+<div class="split">
+  <p class="split-label">Moneylines</p>
+  <p class="split-record">0–0–0</p>
+  <p class="split-pct">—</p>
+</div>
+<div class="split">
+  <p class="split-label">Best bets</p>
+  <p class="split-record">0–0–0</p>
+  <p class="split-pct">—</p>
+</div>
+    </div>
+    <p class='pending-note'>3 picks still pending.</p>
+  </section>
+  
+<section>
+  <h3 class="section-title">Conference Championships best bets</h3>
+  <div class="best-grid">
+    
+<article class="best-card">
+  <p class="eyebrow">Sat 4:00 PM ET · ABC</p>
+  <h3>Texas vs Georgia</h3>
+  <p class="best-pick">Texas +8.5</p>
+  <p class="line-note">Spread · Line UGA -8.5</p>
+  <p class="status pending">Pending</p>
+  
+  <p class="reason">This is No. 1 vs No. 3, and 8.5 is a lot in a title game; Texas EDGE Colin Simmons (10.5 sacks) is full-go, while Georgia RB Nate Frazier is a game-time decision after a left-ankle injury.</p>
+</article>
+
+
+<article class="best-card">
+  <p class="eyebrow">Sat 8:00 PM ET · FOX</p>
+  <h3>UCLA vs Indiana</h3>
+  <p class="best-pick">Under 39.5</p>
+  <p class="line-note">Total · Line 39.5</p>
+  <p class="status pending">Pending</p>
+  
+  <p class="reason">UCLA is averaging 16.0 points over its last three and just lost 45-10 to USC with a banged-up, turnover-prone quarterback, against Indiana's top-five scoring defense.</p>
+</article>
+
+
+<article class="best-card">
+  <p class="eyebrow">Sat 8:00 PM ET · ABC</p>
+  <h3>North Texas at UTSA</h3>
+  <p class="best-pick">Under 57.5</p>
+  <p class="line-note">Total · Line 57.5</p>
+  <p class="status pending">Pending</p>
+  
+  <p class="reason">The total jumped four points on hope that Tayven Jackson returns, but he has a broken collarbone and is a game-time decision who may not play a full game.</p>
+</article>
+
+  </div>
+</section>
+
+  <section>
+    <h3 class="section-title">Conference Championships slate</h3>
+    <p class="deck" style="margin-bottom:16px">Lines from ESPN college football odds and scoreboard, cross-checked with DraftKings and Action Network, taken Sat, Dec 5, 2026, 3:15 PM ET.</p>
+    
+<article class="game">
+  <header class="game-head">
+    <h3>Texas <span class="at">vs</span> Georgia</h3>
+    <p class="meta">Sat 4:00 PM ET · ABC <span class="conf" title="Confidence 3 of 5" aria-label="Confidence 3 of 5">●●●○○</span></p>
+    
+  </header>
+  <table>
+    <thead>
+      <tr><th>Bet</th><th>Pick</th><th>Line</th></tr>
+    </thead>
+    <tbody>
+      <tr><td class="type">Spread <span class="pill best">Best bet</span></td><td class="pick">Texas +8.5</td><td class="line">UGA -8.5</td></tr>
+    </tbody>
+  </table>
+  <p class="reason">This is No. 1 vs No. 3, and 8.5 is a lot in a title game; Texas EDGE Colin Simmons (10.5 sacks) is full-go, while Georgia RB Nate Frazier is a game-time decision after a left-ankle injury.</p>
+</article>
+
+
+<article class="game">
+  <header class="game-head">
+    <h3>North Texas <span class="at">at</span> UTSA</h3>
+    <p class="meta">Sat 8:00 PM ET · ABC <span class="conf" title="Confidence 3 of 5" aria-label="Confidence 3 of 5">●●●○○</span></p>
+    
+  </header>
+  <table>
+    <thead>
+      <tr><th>Bet</th><th>Pick</th><th>Line</th></tr>
+    </thead>
+    <tbody>
+      <tr><td class="type">Total <span class="pill best">Best bet</span></td><td class="pick">Under 57.5</td><td class="line">57.5</td></tr>
+    </tbody>
+  </table>
+  <p class="reason">The total jumped four points on hope that Tayven Jackson returns, but he has a broken collarbone and is a game-time decision who may not play a full game.</p>
+</article>
+
+
+<article class="game">
+  <header class="game-head">
+    <h3>UCLA <span class="at">vs</span> Indiana</h3>
+    <p class="meta">Sat 8:00 PM ET · FOX <span class="conf" title="Confidence 4 of 5" aria-label="Confidence 4 of 5">●●●●○</span></p>
+    
+  </header>
+  <table>
+    <thead>
+      <tr><th>Bet</th><th>Pick</th><th>Line</th></tr>
+    </thead>
+    <tbody>
+      <tr><td class="type">Total <span class="pill best">Best bet</span></td><td class="pick">Under 39.5</td><td class="line">39.5</td></tr>
+    </tbody>
+  </table>
+  <p class="reason">UCLA is averaging 16.0 points over its last three and just lost 45-10 to USC with a banged-up, turnover-prone quarterback, against Indiana's top-five scoring defense.</p>
+</article>
+
+  </section>
+  
+</section>
 
     <footer class="note">
       <p><strong>For entertainment only.</strong> These picks are opinions, not betting advice, and they are not an offer to place a wager. If you choose to bet, do it only where it is legal, and never wager more than you can afford to lose. If you or someone you know has a gambling problem, call 1-800-GAMBLER or visit ncpgambling.org.</p>
-      <p>Record is wins–losses–ties. A push (a landing on the number, or a tied game on the moneyline) counts as a tie. Pending picks are not counted. Lines are locked at pick time and do not move with later numbers.</p>
+      <p>NFL and college football records are kept separately. Each record is wins–losses–ties. A push (a landing on the number, or a tied game on the moneyline) counts as a tie. Pending picks are not counted. Lines are locked at pick time and do not move with later numbers.</p>
     </footer>
   </div>
 </body>
